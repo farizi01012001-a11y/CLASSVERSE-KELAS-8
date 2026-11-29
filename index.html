@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLASSVERSE | Kelas 8</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <h1>CLASS<span>VERSE</span></h1>
+    <p>One Class. One Universe.</p>
+    <input id="username" placeholder="Nama pengguna">
+    <input id="password" type="password" placeholder="Kata sandi">
+    <button onclick="login()">MASUK KELAS</button>
+    <small>PRIVATE CLASS • KELAS 8</small>
+  </div>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="sidebar">
+    <h2>CLASS<span>VERSE</span></h2>
+    <p>✦ KELAS 8</p>
+    <nav>
+      <button onclick="showPage('home')">🏠 Beranda</button>
+      <button onclick="showPage('chat')">💬 Chat Kelas</button>
+      <button onclick="showPage('games')">🎮 Game Center</button>
+      <button onclick="showPage('attendance')">📋 Absensi</button>
+      <button onclick="showPage('members')">👥 Anggota</button>
+      <button onclick="showPage('schedule')">📚 Jadwal & Tugas</button>
+      <button onclick="showPage('voice')">🎙️ Ruang Suara</button>
+    </nav>
+    <button class="logout" onclick="logout()">Keluar</button>
+  </aside>
+
+  <main class="content">
+    <header>
+      <div><h2 id="pageTitle">Beranda</h2><p>Selamat datang di ruang kelas digital!</p></div>
+      <div class="profile">👤 <span id="welcomeName"></span></div>
+    </header>
+
+    <section id="home" class="page">
+      <div class="hero">
+        <p>WELCOME TO</p><h1>CLASSVERSE 🚀</h1>
+        <p>Satu kelas, satu dunia, banyak cerita.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>💬 Chat</h3><p>Ngobrol bareng teman.</p></div>
+        <div class="card"><h3>🎮 Games</h3><p>Main bersama.</p></div>
+        <div class="card"><h3>📋 Absensi</h3><p>Catat kehadiran.</p></div>
+        <div class="card"><h3>👥 Anggota</h3><p>Teman sekelas.</p></div>
+      </div>
+      <div class="panel"><h2>📢 Pengumuman</h2><p>Selamat datang di CLASSVERSE!</p></div>
+    </section>
+
+    <section id="chat" class="page" hidden>
+      <div class="panel">
+        <h2>💬 Chat Kelas</h2>
+        <div id="messages" class="messages"></div>
+        <div class="chat-input">
+          <input id="messageInput" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter')sendMessage()">
+          <button onclick="sendMessage()">Kirim</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" class="page" hidden>
+      <div class="panel">
+        <h2>🎮 Game Center</h2>
+        <p>Pilih permainan!</p>
+        <button onclick="startGame()">❌⭕ Tic Tac Toe</button>
+        <div id="gameArea"></div>
+      </div>
+    </section>
+
+    <section id="attendance" class="page" hidden>
+      <div class="panel">
+        <h2>📋 Absensi</h2>
+        <input id="attendanceName" placeholder="Nama siswa">
+        <button onclick="addAttendance()">Catat hadir</button>
+        <div id="attendanceList"></div>
+      </div>
+    </section>
+
+    <section id="members" class="page" hidden>
+      <div class="panel">
+        <h2>👥 Anggota Kelas</h2>
+        <p>Daftar anggota kelas bisa ditambahkan oleh admin.</p>
+      </div>
+    </section>
+
+    <section id="schedule" class="page" hidden>
+      <div class="panel">
+        <h2>📚 Jadwal & Tugas</h2>
+        <ul>
+          <li>Senin — Bahasa Indonesia</li>
+          <li>Selasa — Matematika</li>
+          <li>Rabu — IPA</li>
+          <li>Kamis — Bahasa Inggris</li>
+          <li>Jumat — IPS</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="voice" class="page" hidden>
+      <div class="panel">
+        <h2>🎙️ Ruang Suara</h2>
+        <p>Ruang suara belum terhubung. Fitur voice chat sungguhan perlu server dan sistem komunikasi real-time.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
