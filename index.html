@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <div id="loginScreen" class="login-screen">
   <div class="login-box">
     <h1>CLASS<span>VERSE</span></h1>
@@ -15,6 +16,7 @@
     <input id="username" placeholder="Nama pengguna">
     <input id="password" type="password" placeholder="Kata sandi">
     <button onclick="login()">MASUK KELAS</button>
+    <button onclick="register()">DAFTAR AKUN SISWA</button>
     <small>PRIVATE CLASS • KELAS 8</small>
   </div>
 </div>
@@ -37,13 +39,17 @@
 
   <main class="content">
     <header>
-      <div><h2 id="pageTitle">Beranda</h2><p>Selamat datang di ruang kelas digital!</p></div>
+      <div>
+        <h2 id="pageTitle">Beranda</h2>
+        <p>Selamat datang di ruang kelas digital!</p>
+      </div>
       <div class="profile">👤 <span id="welcomeName"></span></div>
     </header>
 
     <section id="home" class="page">
       <div class="hero">
-        <p>WELCOME TO</p><h1>CLASSVERSE 🚀</h1>
+        <p>WELCOME TO</p>
+        <h1>CLASSVERSE 🚀</h1>
         <p>Satu kelas, satu dunia, banyak cerita.</p>
       </div>
       <div class="cards">
@@ -52,7 +58,14 @@
         <div class="card"><h3>📋 Absensi</h3><p>Catat kehadiran.</p></div>
         <div class="card"><h3>👥 Anggota</h3><p>Teman sekelas.</p></div>
       </div>
-      <div class="panel"><h2>📢 Pengumuman</h2><p>Selamat datang di CLASSVERSE!</p></div>
+      <div class="panel">
+        <h2>📢 Pengumuman</h2>
+        <p>Selamat datang di CLASSVERSE!</p>
+      </div>
+      <div class="panel" id="adminPanel" hidden>
+        <h2>🛡️ Persetujuan Akun Siswa</h2>
+        <div id="pendingUsers">Memuat pendaftar...</div>
+      </div>
     </section>
 
     <section id="chat" class="page" hidden>
@@ -60,7 +73,8 @@
         <h2>💬 Chat Kelas</h2>
         <div id="messages" class="messages"></div>
         <div class="chat-input">
-          <input id="messageInput" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter')sendMessage()">
+          <input id="messageInput" placeholder="Tulis pesan..."
+            onkeydown="if(event.key==='Enter')sendMessage()">
           <button onclick="sendMessage()">Kirim</button>
         </div>
       </div>
@@ -78,16 +92,14 @@
     <section id="attendance" class="page" hidden>
       <div class="panel">
         <h2>📋 Absensi</h2>
-        <input id="attendanceName" placeholder="Nama siswa">
-        <button onclick="addAttendance()">Catat hadir</button>
-        <div id="attendanceList"></div>
+        <p>Fitur absensi akan kita hubungkan setelah sistem akun dan chat selesai.</p>
       </div>
     </section>
 
     <section id="members" class="page" hidden>
       <div class="panel">
         <h2>👥 Anggota Kelas</h2>
-        <p>Daftar anggota kelas bisa ditambahkan oleh admin.</p>
+        <div id="memberList">Memuat anggota...</div>
       </div>
     </section>
 
@@ -107,11 +119,15 @@
     <section id="voice" class="page" hidden>
       <div class="panel">
         <h2>🎙️ Ruang Suara</h2>
-        <p>Ruang suara belum terhubung. Fitur voice chat sungguhan perlu server dan sistem komunikasi real-time.</p>
+        <p>Voice chat belum diaktifkan. Kita kerjakan setelah fitur utama stabil.</p>
       </div>
     </section>
   </main>
 </div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
