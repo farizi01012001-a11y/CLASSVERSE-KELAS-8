@@ -15,7 +15,6 @@ const firebaseConfig = {
   measurementId: "G-C9B56EQXD4"
 };
 
-firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const db = firebase.firestore();
