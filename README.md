@@ -1,2 +1,2 @@
-# CLASSVERSE-KELAS-8
+# CLASSVERSE-GAGAL😭
 web kelas 8
