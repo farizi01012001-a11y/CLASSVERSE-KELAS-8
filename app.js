@@ -1,4 +1,9 @@
 
+// ==========================================
+// CLASSVERSE KELAS 8
+// OPEN REGISTRATION SYSTEM
+// ==========================================
+
 // 1. KONFIGURASI FIREBASE
 const firebaseConfig = {
   apiKey: "ISI_API_KEY",
@@ -15,19 +20,21 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 const $ = id => document.getElementById(id);
+
 let currentUser = null;
 let currentName = "";
 let isAdmin = false;
 let stopChat = null;
 let stopMembers = null;
+let registering = false;
 
-// Username diubah menjadi alamat internal untuk Firebase Auth
+// 2. USERNAME KE EMAIL INTERNAL
 function makeEmail(name) {
   return name.toLowerCase().trim().replace(/[^a-z0-9]/g, "") +
     "@classverse.local";
 }
 
-// 2. DAFTAR AKUN SISWA
+// 3. DAFTAR AKUN OTOMATIS
 async function register() {
   const name = $("username").value.trim();
   const pass = $("password").value;
@@ -43,24 +50,31 @@ async function register() {
   }
 
   try {
+    registering = true;
+
     const credential = await auth.createUserWithEmailAndPassword(
       makeEmail(name), pass
     );
 
     await db.collection("users").doc(credential.user.uid).set({
       displayName: name,
-      status: "pending",
-      role: "student"
+      status: "approved",
+      role: "student",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
-    alert("Pendaftaran berhasil! Tunggu persetujuan admin.");
     await auth.signOut();
+
+    alert("Pendaftaran berhasil! Silakan login.");
+
   } catch (error) {
     alert("Pendaftaran gagal: " + error.message);
+  } finally {
+    registering = false;
   }
 }
 
-// 3. LOGIN
+// 4. LOGIN
 async function login() {
   const name = $("username").value.trim();
   const pass = $("password").value;
@@ -77,10 +91,18 @@ async function login() {
   }
 }
 
-// 4. CEK STATUS AKUN
+// 5. CEK AKUN
 auth.onAuthStateChanged(async user => {
+  if (registering) return;
+
   if (!user) {
     currentUser = null;
+    currentName = "";
+    isAdmin = false;
+
+    if (stopChat) stopChat();
+    if (stopMembers) stopMembers();
+
     $("app").hidden = true;
     $("loginScreen").hidden = false;
     return;
@@ -100,12 +122,6 @@ auth.onAuthStateChanged(async user => {
 
     const data = userDoc.exists ? userDoc.data() : {};
 
-    if (!isAdmin && data.status !== "approved") {
-      alert("Akun lu masih menunggu persetujuan admin.");
-      await auth.signOut();
-      return;
-    }
-
     currentUser = user;
     currentName = isAdmin ? "Admin" : data.displayName;
 
@@ -117,14 +133,13 @@ auth.onAuthStateChanged(async user => {
     showPage("home");
     loadMembers();
 
-    if (isAdmin) loadPendingUsers();
   } catch (error) {
     alert("Tidak bisa memeriksa akun: " + error.message);
     await auth.signOut();
   }
 });
 
-// 5. LOGOUT
+// 6. LOGOUT
 async function logout() {
   if (stopChat) stopChat();
   if (stopMembers) stopMembers();
@@ -132,9 +147,12 @@ async function logout() {
   await auth.signOut();
 }
 
-// 6. NAVIGASI
+// 7. NAVIGASI
 function showPage(page) {
-  document.querySelectorAll(".page").forEach(el => el.hidden = true);
+  document.querySelectorAll(".page").forEach(el => {
+    el.hidden = true;
+  });
+
   $(page).hidden = false;
 
   const titles = {
@@ -152,7 +170,7 @@ function showPage(page) {
   if (page === "chat") loadChat();
 }
 
-// 7. CHAT REALTIME
+// 8. CHAT REALTIME
 function loadChat() {
   if (stopChat) stopChat();
 
@@ -165,6 +183,7 @@ function loadChat() {
 
       snapshot.forEach(doc => {
         const data = doc.data();
+
         const item = document.createElement("div");
         item.className = "message";
 
@@ -176,12 +195,14 @@ function loadChat() {
       });
 
       area.scrollTop = area.scrollHeight;
+
     }, error => {
       console.error(error);
       alert("Chat gagal dimuat. Periksa Firestore Rules.");
     });
 }
 
+// 9. KIRIM PESAN
 async function sendMessage() {
   const input = $("messageInput");
   const value = input.value.trim();
@@ -202,12 +223,13 @@ async function sendMessage() {
     });
 
     input.value = "";
+
   } catch (error) {
     alert("Pesan gagal dikirim: " + error.message);
   }
 }
 
-// 8. DAFTAR ANGGOTA
+// 10. ANGGOTA KELAS
 function loadMembers() {
   if (stopMembers) stopMembers();
 
@@ -222,52 +244,14 @@ function loadMembers() {
         item.textContent = "👤 " + doc.data().displayName;
         area.append(item);
       });
+
+    }, error => {
+      console.error(error);
+      alert("Daftar anggota gagal dimuat.");
     });
 }
 
-// 9. PERSETUJUAN PENDAFTARAN OLEH ADMIN
-function loadPendingUsers() {
-  db.collection("users")
-    .where("status", "==", "pending")
-    .onSnapshot(snapshot => {
-      const area = $("pendingUsers");
-      area.innerHTML = "";
-
-      if (snapshot.empty) {
-        area.textContent = "Belum ada pendaftar baru.";
-        return;
-      }
-
-      snapshot.forEach(doc => {
-        const data = doc.data();
-        const row = document.createElement("div");
-        const name = document.createElement("span");
-        name.textContent = data.displayName + " ";
-
-        const approve = document.createElement("button");
-        approve.textContent = "Setujui";
-        approve.onclick = () => approveUser(doc.id);
-
-        row.append(name, approve);
-        area.append(row);
-      });
-    });
-}
-
-async function approveUser(uid) {
-  if (!isAdmin) return;
-
-  try {
-    await db.collection("users").doc(uid).update({
-      status: "approved"
-    });
-    alert("Akun siswa berhasil disetujui!");
-  } catch (error) {
-    alert("Gagal menyetujui akun: " + error.message);
-  }
-}
-
-// 10. GAME TIC TAC TOE LOKAL
+// 11. GAME TIC TAC TOE
 let board = Array(9).fill("");
 let turn = "X";
 let playing = false;
@@ -308,11 +292,13 @@ function playCell(i, cell) {
   if (wins.some(line => line.every(n => board[n] === turn))) {
     $("gameStatus").textContent = turn + " menang!";
     playing = false;
+
   } else if (board.every(Boolean)) {
     $("gameStatus").textContent = "Seri!";
     playing = false;
+
   } else {
     turn = turn === "X" ? "O" : "X";
     $("gameStatus").textContent = "Giliran: " + turn;
   }
-    }
+}
