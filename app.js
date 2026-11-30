@@ -4,14 +4,15 @@
 // OPEN REGISTRATION SYSTEM
 // ==========================================
 
-// 1. KONFIGURASI FIREBASE
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "ISI_API_KEY",
-  authDomain: "ISI_AUTH_DOMAIN",
+  apiKey: "AIzaSyCD1mOcdEoCg71RVdfmRJRX6bKSrjF4cbY",
+  authDomain: "classverse-kelas-8.firebaseapp.com",
   projectId: "classverse-kelas-8",
-  storageBucket: "ISI_STORAGE_BUCKET",
-  messagingSenderId: "ISI_MESSAGING_SENDER_ID",
-  appId: "ISI_APP_ID"
+  storageBucket: "classverse-kelas-8.firebasestorage.app",
+  messagingSenderId: "1092874448428",
+  appId: "1:1092874448428:web:fecb4f54c146365fb06b89",
+  measurementId: "G-C9B56EQXD4"
 };
 
 firebase.initializeApp(firebaseConfig);
