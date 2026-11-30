@@ -15,6 +15,16 @@ const firebaseConfig = {
   measurementId: "G-C9B56EQXD4"
 };
 
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCD1mOcdEoCg71RVdfmRJRX6bKSrjF4cbY",
+  authDomain: "classverse-kelas-8.firebaseapp.com",
+  projectId: "classverse-kelas-8",
+  storageBucket: "classverse-kelas-8.firebasestorage.app",
+  messagingSenderId: "1092874448428",
+  appId: "1:1092874448428:web:fecb4f54c146365fb06b89",
+  measurementId: "G-C9B56EQXD4"
+};
 
 const auth = firebase.auth();
 const db = firebase.firestore();
